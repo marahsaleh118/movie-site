@@ -66,15 +66,30 @@ function ActorsPage() {
           onSortChange={setSortBy}
         />
 
-        <button
-          className={onlyOscars ? "btn btn--active" : "btn"}
-          onClick={() => setOnlyOscars(!onlyOscars)}
-        >
-          רק זוכי אוסקר
-        </button>
+<button
+  className={onlyOscars ? "btn btn--active" : "btn"}
+  onClick={() => setOnlyOscars(!onlyOscars)}
+>
+  רק זוכי אוסקר
+</button>
+{(query.trim() !== "" || country !== "all" || onlyOscars) && (
+  <button
+    className="btn"
+    onClick={() => {
+      setQuery("");
+      setCountry("all");
+      setOnlyOscars(false);
+    }}
+  >
+    ניקוי
+  </button>
+)}
       </div>
 
-      <ActorList title="כל השחקנים" actors={sortedActors} />
+      <ActorList
+  title={`כל השחקנים (${sortedActors.length})`}
+  actors={sortedActors}
+/>
     </>
   );
 }
