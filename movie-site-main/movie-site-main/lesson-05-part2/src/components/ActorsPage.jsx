@@ -5,12 +5,16 @@ import { useState } from "react";
 
 function ActorsPage() {
   const [query, setQuery] = useState("");
+  const [onlyOscars, setOnlyOscars] = useState(false);
   const popularActors = actors.filter(actor => actor.popularity >= 90);
   const text = query.trim().toLowerCase();
 
-const shownActors = actors.filter(actor =>
-  actor.name.toLowerCase().includes(text)
-);
+const shownActors = actors.filter(actor => {
+  const matchesSearch = actor.name.toLowerCase().includes(text);
+  const matchesOscar = !onlyOscars || actor.oscars > 0;
+
+  return matchesSearch && matchesOscar;
+});
 return (
   <>
     <section className="page__intro">
@@ -25,7 +29,12 @@ return (
       query={query}
       onQueryChange={setQuery}
     />
-      <button className="btn">רק זוכי אוסקר</button>
+     <button
+  className={onlyOscars ? "btn btn--active" : "btn"}
+  onClick={() => setOnlyOscars(!onlyOscars)}
+>
+  רק זוכי אוסקר
+</button>
     </div>
 
     <ActorList title="כל השחקנים" actors={shownActors} />
