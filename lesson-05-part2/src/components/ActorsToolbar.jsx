@@ -1,7 +1,13 @@
 
 import "./SearchBar.css";
 
-function ActorsToolbar({ query, onQueryChange }) {
+function ActorsToolbar({
+  query,
+  onQueryChange,
+  countries,
+  selectedCountry,
+  onCountryChange
+}) {
   return (
     <div className="search-bar">
       <label className="search-bar__field search-bar__field--grow">
@@ -21,8 +27,17 @@ function ActorsToolbar({ query, onQueryChange }) {
 
       <label className="search-bar__field">
         <span className="search-bar__label">מדינה</span>
-        <select className="search-bar__input">
+        <select
+          className="search-bar__input"
+          value={selectedCountry}
+          onChange={e => onCountryChange(e.target.value)}
+        >
           <option value="all">כל המדינות</option>
+          {countries.map(country => (
+            <option key={country} value={country}>
+              {country}
+            </option>
+          ))}
         </select>
       </label>
 
@@ -40,3 +55,4 @@ function ActorsToolbar({ query, onQueryChange }) {
 }
 
 export default ActorsToolbar;
+

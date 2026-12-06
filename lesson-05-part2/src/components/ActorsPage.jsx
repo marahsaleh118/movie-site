@@ -7,12 +7,18 @@ import { actors } from "../data/actors.js";
 function ActorsPage() {
   const [query, setQuery] = useState("");
   const [oscarOnly, setOscarOnly] = useState(false);
+  const [selectedCountry, setSelectedCountry] = useState("all");
 
   const popularActors = actors.filter(actor => actor.popularity >= 90);
 
+  const countries = actors
+    .map(actor => actor.country)
+    .filter((country, index, array) => array.indexOf(country) === index);
+
   const filteredActors = actors.filter(actor =>
     actor.name.toLowerCase().includes(query.trim().toLowerCase()) &&
-    (!oscarOnly || actor.oscars > 0)
+    (!oscarOnly || actor.oscars > 0) &&
+    (selectedCountry === "all" || actor.country === selectedCountry)
   );
 
   return (
@@ -28,6 +34,9 @@ function ActorsPage() {
         <ActorsToolbar
           query={query}
           onQueryChange={setQuery}
+          countries={countries}
+          selectedCountry={selectedCountry}
+          onCountryChange={setSelectedCountry}
         />
         <button
           className={oscarOnly ? "btn btn--active" : "btn"}
