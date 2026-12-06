@@ -2,18 +2,26 @@
 import "./ActorCard.css";
 
 function ActorCard({
+  id,
   name,
   birthYear,
   country,
   popularity,
   oscars,
   photo,
-  movieCount
+  movieCount,
+  isSelected,
+  onSelect
 }) {
   const age = new Date().getFullYear() - birthYear;
 
   return (
-    <article className="actor-card">
+    <article
+      className={`actor-card actor-card--clickable ${
+        isSelected ? "actor-card--selected" : ""
+      }`}
+      onClick={() => onSelect(id)}
+    >
       <img className="actor-card__photo" src={photo} alt={name} />
       <div className="actor-card__body">
         <h3 className="actor-card__name">{name}</h3>
