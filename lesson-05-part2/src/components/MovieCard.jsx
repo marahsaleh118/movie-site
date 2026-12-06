@@ -1,7 +1,17 @@
+
 import { useState } from "react";
 import "./MovieCard.css";
 
-function MovieCard({ title, year, duration, genre, rating, poster, available }) {
+function MovieCard({
+  title,
+  year,
+  duration,
+  genre,
+  rating,
+  poster,
+  available,
+  actors
+}) {
   const [liked, setLiked] = useState(false);
 
   function handleLike() {
@@ -22,6 +32,13 @@ function MovieCard({ title, year, duration, genre, rating, poster, available }) 
         <p className="movie-card__meta">
           {year} · {duration} דק׳
         </p>
+
+        {actors.length > 0 && (
+          <p className="movie-card__actors">
+            משחקים: {actors.map(actor => actor.name).join(", ")}
+          </p>
+        )}
+
         <div className="movie-card__footer">
           <span className="movie-card__genre">{genre}</span>
           <span className="movie-card__rating">★ {rating}</span>
