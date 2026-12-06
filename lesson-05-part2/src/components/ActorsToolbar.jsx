@@ -6,7 +6,9 @@ function ActorsToolbar({
   onQueryChange,
   countries,
   selectedCountry,
-  onCountryChange
+  onCountryChange,
+  sortBy,
+  onSortChange
 }) {
   return (
     <div className="search-bar">
@@ -43,7 +45,11 @@ function ActorsToolbar({
 
       <label className="search-bar__field">
         <span className="search-bar__label">מיון</span>
-        <select className="search-bar__input">
+        <select
+          className="search-bar__input"
+          value={sortBy}
+          onChange={e => onSortChange(e.target.value)}
+        >
           <option value="name">לפי שם</option>
           <option value="age">לפי גיל</option>
           <option value="popularity">לפי פופולריות</option>

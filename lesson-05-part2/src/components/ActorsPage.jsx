@@ -8,6 +8,7 @@ function ActorsPage() {
   const [query, setQuery] = useState("");
   const [oscarOnly, setOscarOnly] = useState(false);
   const [selectedCountry, setSelectedCountry] = useState("all");
+  const [sortBy, setSortBy] = useState("name");
 
   const popularActors = actors.filter(actor => actor.popularity >= 90);
 
@@ -20,6 +21,22 @@ function ActorsPage() {
     (!oscarOnly || actor.oscars > 0) &&
     (selectedCountry === "all" || actor.country === selectedCountry)
   );
+
+  const sortedActors = [...filteredActors].sort((a, b) => {
+    if (sortBy === "age") {
+      return b.birthYear - a.birthYear;
+    }
+
+    if (sortBy === "popularity") {
+      return b.popularity - a.popularity;
+    }
+
+    if (sortBy === "movies") {
+      return b.movieIds.length - a.movieIds.length;
+    }
+
+    return a.name.localeCompare(b.name);
+  });
 
   return (
     <>
@@ -37,6 +54,8 @@ function ActorsPage() {
           countries={countries}
           selectedCountry={selectedCountry}
           onCountryChange={setSelectedCountry}
+          sortBy={sortBy}
+          onSortChange={setSortBy}
         />
         <button
           className={oscarOnly ? "btn btn--active" : "btn"}
@@ -46,7 +65,7 @@ function ActorsPage() {
         </button>
       </div>
 
-      <ActorList title="כל השחקנים" actors={filteredActors} />
+      <ActorList title="כל השחקנים" actors={sortedActors} />
     </>
   );
 }
