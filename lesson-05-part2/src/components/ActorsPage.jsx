@@ -38,6 +38,15 @@ function ActorsPage() {
     return a.name.localeCompare(b.name);
   });
 
+  const hasActiveFilters =
+    query.trim() !== "" || selectedCountry !== "all" || oscarOnly;
+
+  function clearFilters() {
+    setQuery("");
+    setSelectedCountry("all");
+    setOscarOnly(false);
+  }
+
   return (
     <>
       <section className="page__intro">
@@ -57,12 +66,19 @@ function ActorsPage() {
           sortBy={sortBy}
           onSortChange={setSortBy}
         />
+
         <button
           className={oscarOnly ? "btn btn--active" : "btn"}
           onClick={() => setOscarOnly(!oscarOnly)}
         >
           רק זוכי אוסקר
         </button>
+
+        {hasActiveFilters && (
+          <button className="btn" onClick={clearFilters}>
+            ניקוי
+          </button>
+        )}
       </div>
 
       <ActorList title="כל השחקנים" actors={sortedActors} />
