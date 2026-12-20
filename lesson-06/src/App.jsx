@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
@@ -11,7 +12,7 @@ function App() {
   const [page, setPage] = useState("movies");
   const [movieList, setMovieList] = useState(movies);
   const [onlyAvailable, setOnlyAvailable] = useState(false);
-  const [query, setQuery] = useState();
+  const [query, setQuery] = useState("");
   const [genre, setGenre] = useState("all");
   const [sortBy, setSortBy] = useState("rating");
 
@@ -20,17 +21,21 @@ function App() {
   const text = query.trim().toLowerCase();
 
   let shownMovies = movieList;
+
   if (onlyAvailable) {
     shownMovies = shownMovies.filter(movie => movie.available);
   }
-  if (genre !== "All") {
+
+  if (genre !== "all") {
     shownMovies = shownMovies.filter(movie => movie.genre === genre);
   }
+
   if (text !== "") {
     shownMovies = shownMovies.filter(movie =>
       movie.title.toLowerCase().includes(text)
     );
   }
+
   shownMovies = [...shownMovies].sort(compareMovies);
 
   const isFiltered = onlyAvailable || genre !== "all" || text !== "";
@@ -39,9 +44,11 @@ function App() {
     if (sortBy === "year") {
       return b.year - a.year;
     }
+
     if (sortBy === "title") {
       return a.title.localeCompare(b.title);
     }
+
     return b.rating - a.rating;
   }
 
@@ -56,12 +63,13 @@ function App() {
   }
 
   function addMovie(movie) {
-    setMovieList([movie]);
+    setMovieList([...movieList, movie]);
   }
 
   return (
     <>
       <Header page={page} onPageChange={setPage} />
+
       <main className="page container">
         {page === "actors" ? (
           <ActorsPage />
@@ -77,18 +85,20 @@ function App() {
             <div className="toolbar">
               <SearchBar
                 query={query}
-                onQueryChange={query}
+                onQueryChange={setQuery}
                 genre={genre}
                 onGenreChange={setGenre}
                 sortBy={sortBy}
                 onSortChange={setSortBy}
               />
+
               <button
                 className={onlyAvailable ? "btn btn--active" : "btn"}
                 onClick={toggleAvailable}
               >
                 רק זמינים לצפייה
               </button>
+
               {isFiltered && (
                 <button className="btn" onClick={resetFilters}>
                   ניקוי
@@ -105,6 +115,7 @@ function App() {
           </>
         )}
       </main>
+
       <Footer />
     </>
   );

@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import "./AddMovieForm.css";
 
@@ -16,10 +17,12 @@ function AddMovieForm({ onAdd }) {
 
   function handleChange(e) {
     const { name, value, type, checked } = e.target;
-    setForm({ ...form, [name]: type === "check" ? checked : value });
+    setForm({ ...form, [name]: type === "checkbox" ? checked : value });
   }
 
   function handleSubmit(e) {
+    e.preventDefault();
+
     if (form.title.trim() === "") {
       setError("כתבו את שם הסרט");
       return;
