@@ -7,6 +7,7 @@ import Footer from "./components/Footer.jsx";
 import MovieList from "./components/MovieList.jsx";
 import SearchBar from "./components/SearchBar.jsx";
 import AddMovieForm from "./components/AddMovieForm.jsx";
+import RandomMovieButton from "./components/RandomMovieButton.jsx";
 
 import ActorsPage from "./pages/ActorsPage.jsx";
 import MoviePage from "./pages/MoviePage.jsx";
@@ -89,6 +90,7 @@ function App() {
                   <section className="page__intro">
                     <h1>הקטלוג</h1>
                     <p>סרטים שכדאי לראות — הישנים הטובים והחדשים.</p>
+                    <RandomMovieButton movies={movieList} />
                   </section>
 
                   <MovieList title="הכי מדורגים" movies={topRated} />
