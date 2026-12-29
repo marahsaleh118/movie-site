@@ -136,8 +136,8 @@ function App() {
           />
 
           <Route
-            path="/genres/:genre"
-            element={<GenrePage />}
+            path="/genres/:name"
+            element={<GenrePage movies={movieList} />}
           />
 
           <Route path="*" element={<h1>404 - העמוד לא נמצא</h1>} />
