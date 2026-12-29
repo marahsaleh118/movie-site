@@ -2,6 +2,7 @@
 import { Link, useParams } from "react-router";
 import MovieList from "../components/MovieList.jsx";
 import GenresNav from "../components/GenresNav.jsx";
+import RandomMovieButton from "../components/RandomMovieButton.jsx";
 
 function GenrePage({ movies }) {
   const { name } = useParams();
@@ -39,6 +40,10 @@ function GenrePage({ movies }) {
         title={`הסרטים בז'אנר ${name}`}
         movies={genreMovies}
       />
+
+      <div className="toolbar">
+        <RandomMovieButton movies={genreMovies} />
+      </div>
     </>
   );
 }
