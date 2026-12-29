@@ -1,3 +1,4 @@
+
 import MovieCard from "./MovieCard.jsx";
 import "./MovieList.css";
 import { actors } from "../data/actors.js";
@@ -22,6 +23,7 @@ function MovieList({ title, movies }) {
           {movies.map(movie => (
             <MovieCard
               key={movie.id}
+              id={movie.id}
               title={movie.title}
               year={movie.year}
               duration={movie.duration}

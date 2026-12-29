@@ -1,11 +1,14 @@
 
 import { useState } from "react";
+import { Routes, Route } from "react-router-dom";
+
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
 import MovieList from "./components/MovieList.jsx";
 import SearchBar from "./components/SearchBar.jsx";
 import AddMovieForm from "./components/AddMovieForm.jsx";
 import ActorsPage from "./pages/ActorsPage.jsx";
+import MoviePage from "./pages/MoviePage.jsx";
 import { movies } from "./data/movies.js";
 
 function App() {
@@ -71,49 +74,63 @@ function App() {
       <Header page={page} onPageChange={setPage} />
 
       <main className="page container">
-        {page === "actors" ? (
-          <ActorsPage />
-        ) : (
-          <>
-            <section className="page__intro">
-              <h1>הקטלוג</h1>
-              <p>סרטים שכדאי לראות — הישנים הטובים והחדשים.</p>
-            </section>
+        <Routes>
+          <Route
+            path="/"
+            element={
+              page === "actors" ? (
+                <ActorsPage />
+              ) : (
+                <>
+                  <section className="page__intro">
+                    <h1>הקטלוג</h1>
+                    <p>סרטים שכדאי לראות — הישנים הטובים והחדשים.</p>
+                  </section>
 
-            <MovieList title="הכי מדורגים" movies={topRated} />
+                  <MovieList title="הכי מדורגים" movies={topRated} />
 
-            <div className="toolbar">
-              <SearchBar
-                query={query}
-                onQueryChange={setQuery}
-                genre={genre}
-                onGenreChange={setGenre}
-                sortBy={sortBy}
-                onSortChange={setSortBy}
-              />
+                  <div className="toolbar">
+                    <SearchBar
+                      query={query}
+                      onQueryChange={setQuery}
+                      genre={genre}
+                      onGenreChange={setGenre}
+                      sortBy={sortBy}
+                      onSortChange={setSortBy}
+                    />
 
-              <button
-                className={onlyAvailable ? "btn btn--active" : "btn"}
-                onClick={toggleAvailable}
-              >
-                רק זמינים לצפייה
-              </button>
+                    <button
+                      className={onlyAvailable ? "btn btn--active" : "btn"}
+                      onClick={toggleAvailable}
+                    >
+                      רק זמינים לצפייה
+                    </button>
 
-              {isFiltered && (
-                <button className="btn" onClick={resetFilters}>
-                  ניקוי
-                </button>
-              )}
-            </div>
+                    {isFiltered && (
+                      <button className="btn" onClick={resetFilters}>
+                        ניקוי
+                      </button>
+                    )}
+                  </div>
 
-            <MovieList
-              title={`כל הסרטים (${shownMovies.length})`}
-              movies={shownMovies}
-            />
+                  <MovieList
+                    title={`כל הסרטים (${shownMovies.length})`}
+                    movies={shownMovies}
+                  />
 
-            <AddMovieForm onAdd={addMovie} />
-          </>
-        )}
+                  <AddMovieForm onAdd={addMovie} />
+                </>
+              )
+            }
+          />
+
+          <Route path="/movies/:id" element={<MoviePage />} />
+
+          <Route
+            path="*"
+            element={<h1>404 - העמוד לא נמצא</h1>}
+          />
+        </Routes>
       </main>
 
       <Footer />
