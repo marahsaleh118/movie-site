@@ -1,3 +1,5 @@
+
+import { NavLink } from "react-router-dom";
 import "./Header.css";
 
 function Header({ page, onPageChange }) {
@@ -8,6 +10,7 @@ function Header({ page, onPageChange }) {
           <span className="header__logo-mark">▶</span>
           CinemaClub
         </a>
+
         <nav className="header__nav">
           <button
             className={page === "movies" ? "header__link header__link--active" : "header__link"}
@@ -15,12 +18,18 @@ function Header({ page, onPageChange }) {
           >
             סרטים
           </button>
+
           <button
             className={page === "actors" ? "header__link header__link--active" : "header__link"}
             onClick={() => onPageChange("actors")}
           >
             שחקנים
           </button>
+
+          <NavLink className="header__link" to="/genres">
+            ז'אנרים
+          </NavLink>
+
           <a className="header__link" href="/">הרשימה שלי</a>
           <a className="header__link" href="/">אודות</a>
         </nav>

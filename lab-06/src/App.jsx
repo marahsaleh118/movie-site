@@ -7,8 +7,12 @@ import Footer from "./components/Footer.jsx";
 import MovieList from "./components/MovieList.jsx";
 import SearchBar from "./components/SearchBar.jsx";
 import AddMovieForm from "./components/AddMovieForm.jsx";
+
 import ActorsPage from "./pages/ActorsPage.jsx";
 import MoviePage from "./pages/MoviePage.jsx";
+import GenresPage from "./pages/GenresPage.jsx";
+import GenrePage from "./pages/GenrePage.jsx";
+
 import { movies } from "./data/movies.js";
 
 function App() {
@@ -125,6 +129,16 @@ function App() {
           />
 
           <Route path="/movies/:id" element={<MoviePage />} />
+
+          <Route
+            path="/genres"
+            element={<GenresPage movies={movieList} />}
+          />
+
+          <Route
+            path="/genres/:genre"
+            element={<GenrePage />}
+          />
 
           <Route path="*" element={<h1>404 - העמוד לא נמצא</h1>} />
         </Routes>
