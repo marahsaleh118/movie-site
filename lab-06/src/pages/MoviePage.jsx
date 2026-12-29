@@ -1,7 +1,8 @@
 
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link } from "react-router";
 import { movies } from "../data/movies.js";
 import { actors } from "../data/actors.js";
+import MovieNav from "../components/MovieNav.jsx";
 import "./MoviePage.css";
 
 function MoviePage() {
@@ -13,7 +14,7 @@ function MoviePage() {
     return <h1>404 - הסרט לא נמצא</h1>;
   }
 
-  const cast = actors.filter(actor =>
+  const movieActors = actors.filter(actor =>
     actor.movieIds.includes(movie.id)
   );
 
@@ -26,31 +27,38 @@ function MoviePage() {
       />
 
       <div className="movie-page__info">
+        <MovieNav movies={movies} currentId={movie.id} />
+
         <h1 className="movie-page__title">{movie.title}</h1>
 
         <p className="movie-page__meta">
           {movie.year} · {movie.duration} דק׳ · {movie.genre}
         </p>
 
-        <p className="movie-page__rating">★ {movie.rating}</p>
-
-        <p className={movie.available ? "movie-page__status movie-page__status--on" : "movie-page__status"}>
-          {movie.available ? "זמין לצפייה" : "לא זמין כרגע"}
+        <p className="movie-page__rating">
+          ★ {movie.rating}
         </p>
 
-        <h2 className="movie-page__subtitle">משחקים</h2>
+        {movie.available && (
+          <p>זמין לצפייה</p>
+        )}
 
-        {cast.length === 0 ? (
-          <p className="movie-page__empty">אין מידע על השחקנים.</p>
-        ) : (
-          <ul className="movie-page__cast">
-            {cast.map(actor => (
-              <li className="movie-page__actor" key={actor.id}>
-                <img src={actor.photo} alt={actor.name} />
-                <span>{actor.name}</span>
+        <h2>משחקים</h2>
+
+        {movieActors.length > 0 ? (
+          <ul>
+            {movieActors.map(actor => (
+              <li key={actor.id}>
+                <img
+                  src={actor.photo}
+                  alt={actor.name}
+                />
+                {actor.name}
               </li>
             ))}
           </ul>
+        ) : (
+          <p>אין מידע על שחקנים בסרט הזה.</p>
         )}
 
         <Link className="btn" to="/">
