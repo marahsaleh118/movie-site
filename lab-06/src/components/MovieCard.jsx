@@ -17,7 +17,9 @@ function MovieCard({ id, title, year, duration, genre, rating, poster, available
           <img src={poster} alt={title} />
         </Link>
 
-        {available && <span className="movie-card__badge">זמין לצפייה</span>}
+        {available && (
+          <span className="movie-card__badge">זמין לצפייה</span>
+        )}
 
         <button className="movie-card__like" onClick={handleLike}>
           {liked ? "♥" : "♡"}
@@ -33,7 +35,9 @@ function MovieCard({ id, title, year, duration, genre, rating, poster, available
           {year} · {duration} דק׳
         </p>
 
-        {cast && <p className="movie-card__cast">משחקים: {cast}</p>}
+        {cast && (
+          <p className="movie-card__cast">משחקים: {cast}</p>
+        )}
 
         <div className="movie-card__footer">
           <Link
